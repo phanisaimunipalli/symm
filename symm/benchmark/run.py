@@ -70,7 +70,7 @@ async def main(filter_id: str | None = None) -> None:
         print(f"No case found with id: {filter_id}")
         return
 
-    print(f"Running {len(cases)} benchmark case(s)...\n")
+    print(f"🦋 Symm Benchmark — {len(cases)} case(s)\n")
     results = []
     for case in cases:
         r = await run_case(case)
@@ -86,13 +86,12 @@ async def main(filter_id: str | None = None) -> None:
 
     print()
     agg = aggregate(results)
-    print("=== Aggregate ===")
+    print("🦋 Aggregate")
     print(json.dumps(agg, indent=2))
 
-    # Write results to file for record-keeping
     with open("benchmark_results.json", "w") as f:
         json.dump({"aggregate": agg, "cases": results}, f, indent=2)
-    print("\nFull results written to benchmark_results.json")
+    print("\n🦋 Full results written to benchmark_results.json")
 
 
 if __name__ == "__main__":

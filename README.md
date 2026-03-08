@@ -1,4 +1,4 @@
-# Symm
+# 🦋 Symm
 
 **Post-generation API drift detection and correction for LLM-generated Python code.**
 
@@ -67,7 +67,7 @@ pip install symm
 Or from source:
 
 ```bash
-git clone https://github.com/iamphanisairam/symm
+git clone https://github.com/phanisaimunipalli/symm
 cd symm
 pip install -e ".[benchmark]"
 ```

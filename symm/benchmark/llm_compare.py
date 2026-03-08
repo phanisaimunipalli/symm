@@ -147,7 +147,7 @@ async def main(filter_id: str | None = None, model: str = MODEL) -> None:
         print(f"No case found with id: {filter_id}")
         return
 
-    print(f"LLM comparison: {len(cases)} case(s) with model={MODEL}\n")
+    print(f"🦋 Symm LLM Comparison — {len(cases)} case(s) with model={MODEL}\n")
     results = []
     for case in cases:
         r = await run_comparison_case(client, case)
@@ -166,7 +166,7 @@ async def main(filter_id: str | None = None, model: str = MODEL) -> None:
     drift_cases = [r for r in valid if r["raw_had_expected_drift"]]
     fixed_cases = [r for r in drift_cases if r["symm_fixed"]]
 
-    print(f"\n=== LLM Comparison Results ({MODEL}) ===")
+    print(f"\n🦋 LLM Comparison Results ({MODEL})")
     agg = {
         "model": MODEL,
         "total_cases": len(valid),
@@ -180,7 +180,7 @@ async def main(filter_id: str | None = None, model: str = MODEL) -> None:
     output = {"aggregate": agg, "cases": results}
     with open("llm_compare_results.json", "w") as f:
         json.dump(output, f, indent=2)
-    print("\nFull results written to llm_compare_results.json")
+    print("\n🦋 Full results written to llm_compare_results.json")
 
 
 if __name__ == "__main__":
